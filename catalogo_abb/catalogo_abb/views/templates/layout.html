@@ -1,0 +1,29 @@
+$def with (content)
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de productos</title>
+</head>
+<body>
+    <header>
+        <h1>Sistema de administración de productos</h1>
+        <nav>
+            <a href="/">Catálogo</a> |
+            <a href="/products/add">Agregar producto</a> |
+            <a href="/products/search">Buscar producto</a> |
+            <a href="/products/delete">Eliminar producto</a> |
+            <a href="/traversals">Recorridos del árbol</a>
+        </nav>
+    </header>
+    <hr>
+    <main>
+        $:content
+    </main>
+    <hr>
+    <footer>
+        <p>Catálogo administrado mediante un árbol binario de búsqueda (ABB).</p>
+    </footer>
+</body>
+</html>

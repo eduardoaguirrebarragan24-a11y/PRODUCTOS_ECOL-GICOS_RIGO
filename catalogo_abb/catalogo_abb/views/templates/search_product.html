@@ -1,0 +1,19 @@
+$def with (product, message, code="")
+<h2>Buscar producto</h2>
+<form method="POST" action="/products/search">
+    <label>Código del producto: <input type="text" name="code" required value="$code"></label>
+    <button type="submit">Buscar</button>
+</form>
+$if message:
+    <p><strong>$message</strong></p>
+$if product:
+    <h3>Producto encontrado</h3>
+    <ul>
+        <li><strong>Código:</strong> ${product.code}</li>
+        <li><strong>Nombre:</strong> ${product.name}</li>
+        <li><strong>Categoría:</strong> ${product.category}</li>
+        <li><strong>Marca:</strong> ${product.brand}</li>
+        <li><strong>Precio:</strong> &#36;${"%.2f" % product.price}</li>
+        <li><strong>Existencia:</strong> ${product.stock}</li>
+        <li><strong>Descripción ecológica:</strong> ${product.eco_description or "-"}</li>
+    </ul>

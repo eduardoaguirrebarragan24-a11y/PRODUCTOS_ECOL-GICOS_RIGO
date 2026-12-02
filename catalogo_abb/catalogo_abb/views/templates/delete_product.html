@@ -1,0 +1,11 @@
+$def with (success_message, error_message, code="")
+<h2>Eliminar producto</h2>
+$if success_message:
+    <p><strong>$success_message</strong></p>
+$if error_message:
+    <p><strong>Error:</strong> $error_message</p>
+<form method="POST" action="/products/delete">
+    <label>Código del producto: <input type="text" name="code" required value="$code"></label>
+    <button type="submit">Eliminar</button>
+</form>
+<p>La eliminación actualiza tanto el árbol binario como la base de datos.</p>

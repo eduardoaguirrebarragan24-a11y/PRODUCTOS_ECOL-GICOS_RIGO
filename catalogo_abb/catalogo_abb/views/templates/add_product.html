@@ -1,0 +1,16 @@
+$def with (success_message, error_message, form=None)
+<h2>Agregar producto</h2>
+$if success_message:
+    <p><strong>$success_message</strong></p>
+$if error_message:
+    <p><strong>Error:</strong> $error_message</p>
+<form method="POST" action="/products/add">
+    <p><label>Código único: <input type="text" name="code" maxlength="30" required value="${form.get('code', '') if form else ''}"></label></p>
+    <p><label>Nombre: <input type="text" name="name" required value="${form.get('name', '') if form else ''}"></label></p>
+    <p><label>Categoría: <input type="text" name="category" required placeholder="Laptop, teclado, monitor, mouse..." value="${form.get('category', '') if form else ''}"></label></p>
+    <p><label>Marca: <input type="text" name="brand" required value="${form.get('brand', '') if form else ''}"></label></p>
+    <p><label>Precio: <input type="number" name="price" min="0" step="0.01" required value="${form.get('price', '') if form else ''}"></label></p>
+    <p><label>Existencia: <input type="number" name="stock" min="0" step="1" required value="${form.get('stock', '') if form else ''}"></label></p>
+    <p><label>Descripción ecológica: <input type="text" name="eco_description" value="${form.get('eco_description', '') if form else ''}" placeholder="Material reciclado, bajo consumo..." ></label></p>
+    <button type="submit">Guardar producto</button>
+</form>

@@ -1,0 +1,29 @@
+$def with (traversals)
+<h2>Recorridos del árbol binario de búsqueda</h2>
+<h3>Inorden (izquierda - raíz - derecha)</h3>
+<p>Entrega los productos ordenados por código.</p>
+$if traversals["inorder"]:
+    <ol>
+    $for product in traversals["inorder"]:
+        <li>${product.code} - ${product.name}</li>
+    </ol>
+$else:
+    <p>Sin productos registrados.</p>
+
+<h3>Preorden (raíz - izquierda - derecha)</h3>
+$if traversals["preorder"]:
+    <ol>
+    $for product in traversals["preorder"]:
+        <li>${product.code} - ${product.name}</li>
+    </ol>
+$else:
+    <p>Sin productos registrados.</p>
+
+<h3>Postorden (izquierda - derecha - raíz)</h3>
+$if traversals["postorder"]:
+    <ol>
+    $for product in traversals["postorder"]:
+        <li>${product.code} - ${product.name}</li>
+    </ol>
+$else:
+    <p>Sin productos registrados.</p>
